@@ -5,13 +5,15 @@ This is a small script for the Steam version of Civilization V on macOS. It does
 - **Lets a Mac play multiplayer with Windows players.** This stopped working in 2019, when the Mac
   version became 64-bit.
 - **Fixes two crashes** that only happen on Mac. One happens when a civilization regains its
-  original capital. The other happens when a city-state is liberated.
+  original capital. The other can happen when a city-state is liberated.
 
 The script doesn't change any gameplay. The fixes for the crashes add two checks in the game's compiled code that should always have been there, and enabling crossplay with Windows machines takes one line of text. The script is set up so it's very easy to undo the changes, and running 'Verify integrity of game files' in Steam will always reset your files to their initial state. It doesn't download anything, and I've done my best to make it simple and easy to validate that it's not malicious.
 
 There's a (pretty long) write-up of the capital crash and the fix on my site here: <https://arthurthiele.com/writing/civ-v-capital-crash/>
 
 There's also a shorter write-up of the crossplay fix here: <https://arthurthiele.com/writing/civ-v-crossplay/>
+
+And one of the city-state crash here: <https://arthurthiele.com/writing/civ-v-city-state-crash/>
 
 This should work for any Mac running macOS Catalina (2019) or later. Doesn't matter whether it's Intel or Apple Silicon.
 
@@ -124,7 +126,31 @@ bash ~/Downloads/civ5-mac-fix.sh --undo
 That removes the crash fixes and sets multiplayer back to how the game shipped. Steam's **Verify integrity of game files**
 also restores everything, and any game update will undo it as well. Run the script again afterwards.
 
-## How it works
+## Doing it by hand
 
-The script is short and written to be read. What it changes byte by byte, how to do the same thing by
-hand, and how to check it for yourself are in [HOW-IT-WORKS.md](HOW-IT-WORKS.md).
+If you would rather not run someone else's script, which is reasonable, you can do it yourself. This will have exactly equivalent results to running the script. 
+The "before" and "after" bytes are in the write-ups of the
+[capital crash](https://arthurthiele.com/writing/civ-v-capital-crash/) and the
+[city-state crash](https://arthurthiele.com/writing/civ-v-city-state-crash/).
+
+1. Back up `Civilization V.app/Contents/MacOS/libCvGameCoreDLL_Expansion2_DLL.dylib`, then open it
+   in a hex editor.
+2. Search for each "before" byte sequence. Each has exactly one match. If you find none, or more than
+   one, stop: you have a build this has not been tested on.
+3. Replace each with its "after" sequence, save, and run
+   `codesign --force --sign - "<path to that file>"` in Terminal.
+4. To play with Windows, edit the line in `App.json` shown in the
+   [crossplay write-up](https://arthurthiele.com/writing/civ-v-crossplay/) with a text editor.
+
+## Checking it for yourself
+
+- The script is short and written to be read. You are encouraged to read it before you run it.
+- It finds each place to patch by its exact bytes and **refuses to write anything unless it finds
+  exactly one match**, so it can't mangle a version it doesn't recognise.
+- It backs up the original library first, and running the script with `--undo` puts things back as they were.
+- It never touches the game's main program, only the rules library and one text file.
+- Firaxis released the rules-engine source publicly, and `objdump` will show you the same functions on
+  your own machine.
+
+**Don't install a patched game file from a stranger**, including from me. That is why this is a
+script that edits your own copy, and not a replacement file.

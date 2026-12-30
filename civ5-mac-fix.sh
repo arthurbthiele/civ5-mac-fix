@@ -12,8 +12,9 @@
 # Nothing is downloaded, nothing needs admin rights, and the original game
 # library is backed up before it is touched.
 #
-# Capital crash explained: https://arthurthiele.com/writing/civ-v-capital-crash/
-# Crossplay explained:     https://arthurthiele.com/writing/civ-v-crossplay/
+# Capital crash explained:    https://arthurthiele.com/writing/civ-v-capital-crash/
+# City-state crash explained: https://arthurthiele.com/writing/civ-v-city-state-crash/
+# Crossplay explained:        https://arthurthiele.com/writing/civ-v-crossplay/
 #
 # Usage:
 #   ./civ5-mac-fix.sh                      fix the crashes, play with Windows
@@ -65,7 +66,7 @@ while [ $# -gt 0 ]; do
     --play-with) shift; play_with="${1:-}" ;;
     --verbose)   verbose="yes" ;;
     --path)      shift; app_override="${1:-}" ;;
-    --help|-h)   sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --help|-h)   sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *)           echo "Unknown option: $1 (try --help)" >&2; exit 1 ;;
   esac
   shift
