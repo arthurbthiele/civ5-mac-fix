@@ -11,6 +11,8 @@ The script doesn't change any gameplay. The fixes for the crashes add two checks
 
 There's a (pretty long) write-up of the capital crash and the fix on my site here: <https://arthurthiele.com/writing/civ-v-capital-crash/>
 
+There's also a shorter write-up of the crossplay fix here: <https://arthurthiele.com/writing/civ-v-crossplay/>
+
 This should work for any Mac running macOS Catalina (2019) or later. Doesn't matter whether it's Intel or Apple Silicon.
 
 ---
