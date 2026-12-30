@@ -311,6 +311,12 @@ elif [ "$play_with" = "windows" ]; then
   say "This Mac can now join Windows players, and Macs set up the same way."
   say "It can't join unmodified Macs while set like this. To switch, run:"
   say "  bash \"$0\" --play-with macs"
+  say ""
+  say "Expect a resync at the end of turn 1 in every new game with Windows. The Mac"
+  say "and Windows versions generate different maps, so everyone gets reset to the"
+  say "host's map. Nothing is broken, and you can keep playing."
+  say "If you want to skip the resync: the host saves on the very first turn before anyone moves,"
+  say "everyone leaves, then the host reloads that save and everyone rejoins."
 else
   [ "$version" = "windows" ] && replace_line_text "$version_file" "$VERSION_LINE_WINDOWS" "$VERSION_LINE_MAC"
   [ "$(version_state)" = "mac" ] || fail "The multiplayer change did not verify. Please report this."

@@ -4,21 +4,20 @@ This is a small script for the Steam version of Civilization V on macOS. It does
 
 - **Lets a Mac play multiplayer with Windows players.** This stopped working in 2019, when the Mac
   version became 64-bit.
-- **Fixes two crashes** that only happen on the Mac. One happens whenever a civilization regains its
+- **Fixes two crashes** that only happen on Mac. One happens when a civilization regains its
   original capital. The other happens when a city-state is liberated.
 
-The script doesn't change any gameplay. The fixes for the crashes add two checks in the game's compiled code that should always have been there, and enabling crossplay with Windows machines takes one line of text. The script is set up so it's very easy to undo the changes, and running 'Verify integrity of game files' in Steam will always reset your files to their initial state. It doesn't download anything, and it never asks for a password or admin rights.
+The script doesn't change any gameplay. The fixes for the crashes add two checks in the game's compiled code that should always have been there, and enabling crossplay with Windows machines takes one line of text. The script is set up so it's very easy to undo the changes, and running 'Verify integrity of game files' in Steam will always reset your files to their initial state. It doesn't download anything, and I've done my best to make it simple and easy to validate that it's not malicious.
 
-Write-up of the capital crash: <https://arthurthiele.com/writing/civ-v-capital-crash/>
+There's a (pretty long) write-up of the capital crash and the fix on my site here: <https://arthurthiele.com/writing/civ-v-capital-crash/>
 
-This should work for any Mac running macOS Catalina (2019) or later, Intel or Apple Silicon.
+This should work for any Mac running macOS Catalina (2019) or later. Doesn't matter whether it's Intel or Apple Silicon.
 
 ---
 
 ## How to use this
 
-**1.** Download [`civ5-mac-fix.sh`](civ5-mac-fix.sh): click the link, then the download button. It
-will land in your Downloads folder.
+**1.** Download [`civ5-mac-fix.sh`](civ5-mac-fix.sh): click the link, then the download button in the top right. It will land in your Downloads folder.
 
 **2.** Quit Civilization V if it is running.
 
@@ -29,7 +28,7 @@ paste it into the Terminal window, and press Enter:
 bash ~/Downloads/civ5-mac-fix.sh
 ```
 
-You should see this, followed by a short note on how to switch multiplayer back:
+You should see this, followed by short notes on what to expect in multiplayer and how to switch it back:
 
 ```
 Found Civilization V. Original backed up alongside it.
@@ -43,11 +42,14 @@ Multiplayer: set to play with Windows.
 Start the game. Both crashes are fixed, and you can host or join multiplayer games with
 Windows players.
 
+**Expect one hiccup at the start of every new game with Windows.** Near the end of the first turn, the
+game pauses briefly and the joining player's map changes, sometimes completely. Nothing is broken, and you
+can keep playing. It's also easy to avoid: see [Playing with Windows](#playing-with-windows).
+
 One thing changes that you should know about: while set up this way, your Mac **can't join Macs that
 haven't run this script**. See [Playing with unmodified Macs](#playing-with-unmodified-macs) below.
 
-**Want to look before changing anything?** This reports what state your game is in and changes
-nothing:
+To check your game's status, this command reports what state your game is in and changes nothing:
 
 ```
 bash ~/Downloads/civ5-mac-fix.sh --check
@@ -64,17 +66,19 @@ bash ~/Downloads/civ5-mac-fix.sh --path "/path/to/Civilization V.app"
 Nothing more to do. The Windows player does not need to install or change anything. You can host or join a
 multiplayer game as usual.
 
-**A brand-new game with Windows corrects itself once, near the end of the first turn.** The Mac and
-Windows versions generate different maps from the same settings, sometimes making the map look completely different. The game notices, pauses briefly, and gives the joining player the host's map. After that the
-two stay in step.
+**Windows and Mac game versions generate maps differently, I couldn't figure out how to solve this.** The Mac and
+Windows versions generate different maps from the same settings, sometimes making the map look completely different. At the end of turn 1, the game notices, there's a resync, and all players reset to the host's map. After that, all players' maps will stay in sync as normal.
+
+**This can be annoying, because it means non-host players will take turn 1 on a map that's not the 'real' map, making settles, moves etc based on incorrect information.**
+
+You can just cope with this, it's basically fine (doesn't bother me that much, I just settle in place and skip). It's a small disadvantage to non-hosts.
 
 To skip that entirely: 
-- **the host should save on the very first turn before anyone moves,** 
+- **the host saves on the very first turn before anyone moves,** 
 - **everyone leaves,**
 - **the host reloads the game from that save and everyone rejoins**. 
 
-A loaded game gives everyone the host's map from the start.
-This isn't essential, and the game will proceed as normal after the resync. But I strongly recommend reloading, so that players don't get attached to a start that they won't get, and so they don't make early-game decisions based on incorrect info. 
+The newly loaded game gives everyone the host's map from the start.
 
 ## Playing with unmodified Macs
 
@@ -98,14 +102,16 @@ You can switch this whenever you want, and it won't disable the fixes for the cr
 
 ### What I've tested so far
 
-- A 146-turn game between a Mac and a Windows PC, with AI civilizations and city-states, with no
-  problems after the first-turn correction described above.
-- Hosting from both the Mac and the Windows machines, up to about 5 turns into the games.
+- A 125-turn game over the internet through Steam, between a Mac and a Windows PC, lasting about
+  three and a half hours.
+- A 146-turn game between a Mac and a Windows PC on a local network, with AI civilizations and
+  city-states, with no problems after the first-turn correction.
+- Hosting from both the Mac and the Windows machines, up to about 5 turns into the games, on a local
+  network.
+- A 122-turn game between two Macs that were both set to play with Windows, on a local network.
 - A Mac with the capital fix playing an unmodified Mac, using `--play-with macs`.
 
-So far, I've only tested over a local network. Playing over the internet through Steam should work the same
-way, but I have not yet tested it. Games with mods are untested too. If you try either,
-I would like to hear how it goes.
+Games with mods are untested. If you try one, I would like to hear how it goes.
 
 ## Undoing it
 
